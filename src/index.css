@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --forest: #0F2E1E;
+    --forest-light: #18442D;
+    --cream: #FBF7EE;
+    --cream-dark: #F1E8D5;
+    --coffee: #3B2314;
+    --coffee-mid: #5C3A21;
+    --gold: #C89B3C;
+    --gold-light: #DFB963;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--cream);
+    color: var(--coffee);
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-kannada {
+    font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Subtle tea leaf botanical pattern */
+.tea-leaf-bg {
+  background-image: radial-gradient(rgba(200, 155, 60, 0.12) 1px, transparent 1px),
+    radial-gradient(rgba(15, 46, 30, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Gentle rising steam animation */
+@keyframes steamRise {
+  0% {
+    transform: translateY(6px) scaleX(1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  70% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-28px) scaleX(1.18);
+    opacity: 0;
+  }
+}
+
+.steam-1 {
+  animation: steamRise 3.2s ease-in-out infinite;
+}
+.steam-2 {
+  animation: steamRise 3.8s ease-in-out 0.9s infinite;
+}
+.steam-3 {
+  animation: steamRise 3.5s ease-in-out 1.7s infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #25D366;
+  animation: pulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  pointer-events: none;
+}
