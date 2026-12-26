@@ -10,6 +10,17 @@ interface HeroSectionProps {
   onOpenMenu: () => void;
 }
 
+const HERO_SLIDES = [
+  {
+    line1: "Karnataka's Leading",
+    line2: 'Tea Franchise',
+  },
+  {
+    line1: 'Brewing timeless Karnataka',
+    line2: 'tea traditions daily.',
+  },
+];
+
 export const HeroSection: React.FC<HeroSectionProps> = ({
   dailyCups,
   onOpenCounterPopup,
@@ -17,6 +28,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenMenu,
 }) => {
   const [liveStats, setLiveStats] = useState(() => getLiveCafeCounterStats(dailyCups));
+  const [slideIndex, setSlideIndex] = useState(0);
 
   useEffect(() => {
     setLiveStats(getLiveCafeCounterStats(dailyCups));
@@ -25,6 +37,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }, 1000);
     return () => window.clearInterval(timer);
   }, [dailyCups]);
+
+  useEffect(() => {
+    const slideTimer = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 3600);
+    return () => window.clearInterval(slideTimer);
+  }, []);
 
   return (
     <section
@@ -41,17 +60,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="absolute inset-0 bg-gradient-to-b from-[#081F17]/60 via-[#0C2B20]/45 to-[#081F17]/80" />
       </div>
 
-      {/* Centered Content Matching 1st Reference Photo */}
+      {/* Centered Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col items-center justify-center text-center py-12 sm:py-16 space-y-6">
         <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/15 border border-white/30 text-[#FAF6EE] text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
           <MapPin className="w-3.5 h-3.5 text-[#F5C542]" />
           We Spread All Over Karnataka • Flagship: Shivamogga
         </span>
 
-        <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-7xl italic font-light text-white leading-[1.08] tracking-tight drop-shadow-lg">
-          Karnataka&apos;s Trusted
-          <span className="block mt-1 font-normal">Tea Franchise</span>
-        </h1>
+        {/* Sliding Headline: "Karnataka's Leading Tea Franchise" <-> 6-word tea tradition */}
+        <div className="relative w-full min-h-[120px] sm:min-h-[155px] flex items-center justify-center overflow-hidden">
+          {HERO_SLIDES.map((slide, idx) => {
+            const active = idx === slideIndex;
+            return (
+              <h1
+                key={slide.line1}
+                aria-hidden={!active}
+                className={`absolute inset-x-0 font-serif-display text-4xl sm:text-6xl lg:text-7xl italic font-light text-white leading-[1.08] tracking-tight drop-shadow-lg transition-all duration-700 ease-in-out ${
+                  active
+                    ? 'opacity-100 translate-x-0'
+                    : idx < slideIndex
+                    ? 'opacity-0 -translate-x-10 pointer-events-none'
+                    : 'opacity-0 translate-x-10 pointer-events-none'
+                }`}
+              >
+                {slide.line1}
+                <span className="block mt-1 font-normal">{slide.line2}</span>
+              </h1>
+            );
+          })}
+        </div>
 
         <div className="flex items-center justify-center gap-3">
           <span className="w-0.5 h-9 bg-white/85" aria-hidden="true" />
@@ -61,7 +98,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </p>
         </div>
 
-        {/* Hero CTAs: Explore, Franchise Enquiry, View Menu & Priority WhatsApp */}
+        {/* Hero CTAs */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
             href={getWhatsAppUrl(
