@@ -1,24 +1,23 @@
 import React from 'react';
-import { MessageCircle, Lock, ArrowRight, Leaf, Coffee, Clock } from 'lucide-react';
+import { MessageCircle, Lock, ArrowRight, Leaf, Coffee, Briefcase } from 'lucide-react';
 import { CAFE_INFO, getWhatsAppUrl } from '../data/cafeData';
 
 interface FooterProps {
   onOpenAdmin: () => void;
-  onSelectCategory: (categoryId: string) => void;
+  onOpenCategoryInMenu: (categoryId: string) => void;
+  onOpenFranchise: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onSelectCategory }) => {
-  const jumpToMenu = (categoryId: string) => {
-    onSelectCategory(categoryId);
-    const el = document.getElementById('menu');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
+export const Footer: React.FC<FooterProps> = ({
+  onOpenAdmin,
+  onOpenCategoryInMenu,
+  onOpenFranchise,
+}) => {
   return (
     <footer className="bg-white text-[#2C1810] pt-8 pb-28 sm:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-3 gap-10 pb-10 border-b border-[#ECE5D8]">
-          {/* Column 1: Menu Categories */}
+          {/* Column 1: Menu Modal Shortcuts */}
           <div className="space-y-4">
             <h3 className="text-lg font-medium text-[#4A5A52] pb-2 border-b border-[#ECE5D8]">
               Menu
@@ -35,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onSelectCategory })
                 <li key={item.id}>
                   <button
                     type="button"
-                    onClick={() => jumpToMenu(item.id)}
+                    onClick={() => onOpenCategoryInMenu(item.id)}
                     className="hover:text-[#C2593F] transition-colors cursor-pointer"
                   >
                     {item.label}
@@ -46,24 +45,29 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onSelectCategory })
             <div className="pt-2 border-t border-[#ECE5D8]">
               <button
                 type="button"
-                onClick={() => jumpToMenu('all')}
+                onClick={() => onOpenCategoryInMenu('all')}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C2593F] hover:text-[#0F3D2E] cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" />
-                <span>All Menu Items</span>
+                <span>View Full Menu</span>
               </button>
             </div>
           </div>
 
-          {/* Column 2: Visit & Customer Care */}
+          {/* Column 2: Franchise & Support */}
           <div className="space-y-4">
             <h3 className="text-lg font-medium text-[#4A5A52] pb-2 border-b border-[#ECE5D8]">
-              Visit &amp; Hours
+              Franchise &amp; Care
             </h3>
             <ul className="space-y-2 text-sm text-[#C2593F]">
               <li>
+                <button type="button" onClick={onOpenFranchise} className="hover:underline cursor-pointer">
+                  Franchise Enquiry (Karnataka)
+                </button>
+              </li>
+              <li>
                 <a href="#space-collage" className="hover:underline">
-                  Our Café Space
+                  Our Outlet Space
                 </a>
               </li>
               <li>
@@ -73,17 +77,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onSelectCategory })
               </li>
               <li>
                 <a href={CAFE_INFO.mapsQueryUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                  Get Directions (Durgigudi)
+                  Flagship Directions (Shivamogga)
                 </a>
               </li>
               <li>
                 <a href={CAFE_INFO.phoneHref} className="hover:underline">
                   Call {CAFE_INFO.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:underline">
-                  Contact us
                 </a>
               </li>
             </ul>
@@ -92,7 +91,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onSelectCategory })
             </p>
           </div>
 
-          {/* Column 3: Café Promises & Quick Connect */}
+          {/* Column 3: Brand Promises & Quick Connect */}
           <div className="space-y-4">
             <h3 className="text-lg font-medium text-[#4A5A52] pb-2 border-b border-[#ECE5D8]">
               Our Promise &amp; Connect
@@ -105,17 +104,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onSelectCategory })
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#0F3D2E]/50 text-[#0F3D2E] text-xs font-semibold">
                 <Coffee className="w-3.5 h-3.5" />
-                Brewed Fresh
+                All Over Karnataka
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#C2593F]/60 text-[#C2593F] text-xs font-semibold">
-                <Clock className="w-3.5 h-3.5" />
-                6:30 AM – 9 PM
-              </span>
+              <button
+                type="button"
+                onClick={onOpenFranchise}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#C2593F]/60 text-[#C2593F] text-xs font-semibold cursor-pointer"
+              >
+                <Briefcase className="w-3.5 h-3.5" />
+                Franchise Support
+              </button>
             </div>
 
             <div className="pt-2">
               <a
-                href={getWhatsAppUrl('Namaskara Malenadu Malgudi Cafe!')}
+                href={getWhatsAppUrl('Namaskara Malenadu Malgudi Cafe! I would like to enquire about franchise / orders.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EC45D] text-[#072112] font-bold text-xs shadow-sm"

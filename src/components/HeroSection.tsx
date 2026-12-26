@@ -1,14 +1,21 @@
 import React, { useEffect, useState } from 'react';
-import { MessageCircle, Coffee, MapPin } from 'lucide-react';
+import { MessageCircle, Coffee, MapPin, Briefcase } from 'lucide-react';
 import { getLiveCafeCounterStats, getWhatsAppUrl } from '../data/cafeData';
 import { GoldLiveCounterPill } from './DailyChaiCounter';
 
 interface HeroSectionProps {
   dailyCups: number;
   onOpenCounterPopup: () => void;
+  onOpenFranchise: () => void;
+  onOpenMenu: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ dailyCups, onOpenCounterPopup }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  dailyCups,
+  onOpenCounterPopup,
+  onOpenFranchise,
+  onOpenMenu,
+}) => {
   const [liveStats, setLiveStats] = useState(() => getLiveCafeCounterStats(dailyCups));
 
   useEffect(() => {
@@ -22,61 +29,80 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ dailyCups, onOpenCount
   return (
     <section
       id="hero"
-      className="relative min-h-[86vh] flex flex-col justify-between pt-14 pb-0 overflow-hidden bg-[#0F3D2E]"
+      className="relative min-h-[88vh] flex flex-col justify-between pt-12 pb-0 overflow-hidden bg-[#0F3D2E]"
     >
-      {/* Full-Screen Misty Malnad Hills */}
+      {/* 4th Uploaded Image: Lush Terraced Tea Plantation */}
       <div className="absolute inset-0">
         <img
-          src="/images/malnad-hills.jpg"
-          alt="Lush green misty Malnad hills of Western Ghats near Shivamogga"
+          src="/images/tea-plantation-hero.jpg"
+          alt="Lush green terraced tea plantation hills of Karnataka"
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A291F]/65 via-[#0F3D2E]/50 to-[#0A291F]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#081F17]/60 via-[#0C2B20]/45 to-[#081F17]/80" />
       </div>
 
-      {/* Centered Editorial Hero Copy */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col items-center justify-center text-center py-14 sm:py-20 space-y-6">
+      {/* Centered Content Matching 1st Reference Photo */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col items-center justify-center text-center py-12 sm:py-16 space-y-6">
         <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/15 border border-white/30 text-[#FAF6EE] text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
           <MapPin className="w-3.5 h-3.5 text-[#F5C542]" />
-          Durgigudi, Shivamogga • 100% Vegetarian
+          We Spread All Over Karnataka • Flagship: Shivamogga
         </span>
 
-        <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-7xl font-light text-white leading-[1.1] tracking-tight drop-shadow-lg">
-          Every Cup Has a Story.{' '}
-          <span className="block italic font-semibold text-[#FDE68A] mt-1">
-            Every Sip Feels Like Malnad.
-          </span>
+        <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-7xl italic font-light text-white leading-[1.08] tracking-tight drop-shadow-lg">
+          Karnataka&apos;s Trusted
+          <span className="block mt-1 font-normal">Tea Franchise</span>
         </h1>
 
-        <p className="text-xs sm:text-sm uppercase tracking-[0.25em] text-white/90 font-semibold">
-          — MALENADU MALGUDI CAFE • SINCE 2021 —
-        </p>
+        <div className="flex items-center justify-center gap-3">
+          <span className="w-0.5 h-9 bg-white/85" aria-hidden="true" />
+          <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-white font-semibold italic text-left">
+            - MALENADU MALGUDI
+            <span className="block">AMRUTHA CHAHA</span>
+          </p>
+        </div>
 
-        {/* Priority WhatsApp + Explore Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2 w-full sm:w-auto">
+        {/* Hero CTAs: Explore, Franchise Enquiry, View Menu & Priority WhatsApp */}
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
             href={getWhatsAppUrl(
-              'Namaskara Malenadu Malgudi Cafe! I would like to chat / place an order.'
+              'Namaskara Malenadu Malgudi Cafe! I would like to enquire about franchise / orders.'
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative whatsapp-pulse w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EC45D] text-[#072112] font-bold text-sm sm:text-base shadow-xl shadow-[#25D366]/30 hover:scale-[1.02] transition-all"
+            className="relative whatsapp-pulse inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EC45D] text-[#072112] font-bold text-sm shadow-xl shadow-[#25D366]/30 hover:scale-[1.02] transition-all"
           >
-            <MessageCircle className="w-5 h-5 fill-current shrink-0" />
+            <MessageCircle className="w-4 h-4 fill-current shrink-0" />
             <span>CHAT / ORDER ON WHATSAPP</span>
           </a>
 
-          <a
-            href="#menu"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/25 border border-white/70 text-white font-medium text-sm sm:text-base backdrop-blur-sm transition-all"
+          <button
+            type="button"
+            onClick={onOpenFranchise}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#C2593F] hover:bg-[#A94932] text-white font-semibold text-sm shadow-lg transition-all cursor-pointer"
           >
-            <Coffee className="w-4 h-4" />
-            <span>Explore</span>
+            <Briefcase className="w-4 h-4" />
+            <span>Franchise Enquiry</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/75 text-white font-medium text-sm backdrop-blur-sm transition-all cursor-pointer"
+          >
+            <Coffee className="w-4 h-4 text-[#F5C542]" />
+            <span>View Menu</span>
+          </button>
+
+          <a
+            href="#space-collage"
+            className="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-white/70 hover:bg-white/15 text-white font-medium text-sm backdrop-blur-sm transition-all"
+          >
+            Explore
           </a>
         </div>
       </div>
 
-      {/* Bottom White Organic Wave + Overlapping Dark-Gold Counter Pill */}
+      {/* Bottom Organic Wave + Overlapping Dark-Gold Counter Pill */}
       <div className="relative z-10 w-full mt-4">
         <div className="max-w-lg mx-auto px-4 relative z-20 -mb-10 sm:-mb-12">
           <button

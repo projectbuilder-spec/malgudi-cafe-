@@ -1,19 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, MessageCircle, Lock, Search } from 'lucide-react';
+import { Menu, X, MessageCircle, Lock, Coffee } from 'lucide-react';
 import { CAFE_INFO, getWhatsAppUrl } from '../data/cafeData';
-
-const NAV_LINKS = [
-  { label: 'Home', href: '#hero' },
-  { label: 'Menu', href: '#menu' },
-  { label: 'Our Space', href: '#space-collage' },
-  { label: 'Contact', href: '#contact' },
-];
 
 interface NavbarProps {
   onOpenAdmin: () => void;
+  onOpenFranchise: () => void;
+  onOpenMenu: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenAdmin,
+  onOpenFranchise,
+  onOpenMenu,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -32,19 +31,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Left Navigation */}
         <nav className="hidden lg:flex items-center gap-2" aria-label="Primary Navigation">
-          {NAV_LINKS.map((link, idx) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                idx === 0
-                  ? 'border border-[#0F3D2E] text-[#0F3D2E] bg-white'
-                  : 'text-[#2C1810]/80 hover:text-[#0F3D2E] hover:bg-[#EFE8D8]'
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
+          <a
+            href="#hero"
+            className="px-4 py-2 rounded-lg text-sm font-medium border border-[#0F3D2E] text-[#0F3D2E] bg-white"
+          >
+            Home
+          </a>
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            className="px-3.5 py-2 rounded-lg text-sm font-medium text-[#2C1810]/80 hover:text-[#0F3D2E] hover:bg-[#EFE8D8] transition-colors cursor-pointer"
+          >
+            Menu
+          </button>
+          <a
+            href="#space-collage"
+            className="px-3.5 py-2 rounded-lg text-sm font-medium text-[#2C1810]/80 hover:text-[#0F3D2E] hover:bg-[#EFE8D8] transition-colors"
+          >
+            Our Space
+          </a>
+          <a
+            href="#contact"
+            className="px-3.5 py-2 rounded-lg text-sm font-medium text-[#2C1810]/80 hover:text-[#0F3D2E] hover:bg-[#EFE8D8] transition-colors"
+          >
+            Contact
+          </a>
         </nav>
 
         {/* Center Brand Logo */}
@@ -65,40 +76,38 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
               MALENADU MALGUDI
             </span>
             <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#C2593F] font-semibold">
-              — AMRUTHA CHAHA • SHIVAMOGGA —
+              — AMRUTHA CHAHA • KARNATAKA —
             </span>
           </div>
         </a>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2.5">
-          <a
-            href="#menu"
-            className="hidden md:inline-flex p-2.5 rounded-full text-[#2C1810]/75 hover:text-[#0F3D2E] hover:bg-[#EFE8D8] transition-colors"
-            aria-label="Browse Menu"
-            title="Browse Menu"
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#0F3D2E]/25 text-[#0F3D2E] hover:bg-[#EFE8D8] text-xs font-semibold transition-colors cursor-pointer"
           >
-            <Search className="w-4 h-4" />
-          </a>
+            <Coffee className="w-3.5 h-3.5" />
+            <span>Menu</span>
+          </button>
 
           <button
             type="button"
             onClick={onOpenAdmin}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#0F3D2E]/30 text-[#0F3D2E] hover:bg-[#0F3D2E] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#0F3D2E]/25 text-[#0F3D2E] hover:bg-[#0F3D2E] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             <Lock className="w-3.5 h-3.5" />
             <span>Admin</span>
           </button>
 
-          <a
-            href={getWhatsAppUrl('Hi Malenadu Malgudi Cafe, I would like to place an enquiry / order.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C2593F] bg-[#25D366] hover:bg-[#1EC45D] text-[#072112] font-bold text-xs sm:text-sm shadow-sm hover:shadow transition-all"
+          <button
+            type="button"
+            onClick={onOpenFranchise}
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C2593F] text-[#C2593F] hover:bg-[#C2593F] hover:text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 fill-current" />
-            <span>WhatsApp Order</span>
-          </a>
+            Franchise Enquiry
+          </button>
 
           <button
             type="button"
@@ -115,30 +124,61 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
       {mobileOpen && (
         <div className="lg:hidden bg-[#FAF6EE] border-t border-[#E5DEC9] px-4 py-4 shadow-xl">
           <nav className="flex flex-col gap-2" aria-label="Mobile Navigation">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#2C1810] hover:bg-[#EFE8D8] hover:text-[#0F3D2E] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+            <a
+              href="#hero"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#2C1810] hover:bg-[#EFE8D8]"
+            >
+              Home
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenMenu();
+              }}
+              className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#2C1810] hover:bg-[#EFE8D8] text-left cursor-pointer"
+            >
+              View Menu
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenFranchise();
+              }}
+              className="px-3 py-2.5 rounded-lg text-sm font-semibold text-[#C2593F] hover:bg-[#EFE8D8] text-left cursor-pointer"
+            >
+              Franchise Enquiry
+            </button>
+            <a
+              href="#space-collage"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#2C1810] hover:bg-[#EFE8D8]"
+            >
+              Our Space
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#2C1810] hover:bg-[#EFE8D8]"
+            >
+              Contact
+            </a>
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenAdmin();
               }}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-[#C2593F] hover:bg-[#EFE8D8] text-left cursor-pointer"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-[#0F3D2E] hover:bg-[#EFE8D8] text-left cursor-pointer"
             >
               <Lock className="w-4 h-4" />
               Admin Login
             </button>
             <div className="pt-2 mt-2 border-t border-[#E5DEC9] flex flex-col gap-2">
               <a
-                href={getWhatsAppUrl('Hi Malenadu Malgudi Cafe, I would like to order / enquire.')}
+                href={getWhatsAppUrl('Hi Malenadu Malgudi Cafe, I would like to enquire about franchise / orders.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#25D366] text-[#072112] font-bold text-sm"

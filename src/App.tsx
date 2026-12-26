@@ -4,15 +4,17 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { MissionSection } from './components/MissionSection';
 import { SpaceCollageSection } from './components/SpaceCollageSection';
+import { GrowBusinessBanner } from './components/GrowBusinessBanner';
 import { CategoryShowcaseStrip } from './components/CategoryShowcaseStrip';
 import { DailyChaiCounter } from './components/DailyChaiCounter';
-import { MenuSection } from './components/MenuSection';
 import { GallerySection } from './components/GallerySection';
 import { ContactSection } from './components/ContactSection';
 import { MetricsWaveBand } from './components/MetricsWaveBand';
 import { Footer } from './components/Footer';
 import { FloatingConversionBar } from './components/FloatingConversionBar';
 import { AdminModal } from './components/AdminModal';
+import { FranchiseEnquiryModal } from './components/FranchiseEnquiryModal';
+import { MenuModal } from './components/MenuModal';
 
 const DAILY_CUPS_STORAGE_KEY = 'malenadu_daily_cups_v3';
 const MENU_STORAGE_KEY = 'malenadu_menu_v3';
@@ -46,6 +48,8 @@ export function App() {
   });
 
   const [activeCategoryId, setActiveCategoryId] = useState<string>('all');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isFranchiseOpen, setIsFranchiseOpen] = useState(false);
   const [isCounterPopupOpen, setIsCounterPopupOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
 
@@ -67,6 +71,11 @@ export function App() {
 
     return () => window.clearTimeout(timer);
   }, []);
+
+  const openCategoryInMenu = (categoryId: string) => {
+    setActiveCategoryId(categoryId);
+    setIsMenuOpen(true);
+  };
 
   const handleUpdateDailyCups = (value: number) => {
     setDailyCups(value);
@@ -118,25 +127,30 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF6EE]">
-      <Navbar onOpenAdmin={() => setIsAdminOpen(true)} />
+      <Navbar
+        onOpenAdmin={() => setIsAdminOpen(true)}
+        onOpenFranchise={() => setIsFranchiseOpen(true)}
+        onOpenMenu={() => openCategoryInMenu('all')}
+      />
       <main className="flex-1">
         <HeroSection
           dailyCups={dailyCups}
           onOpenCounterPopup={() => setIsCounterPopupOpen(true)}
+          onOpenFranchise={() => setIsFranchiseOpen(true)}
+          onOpenMenu={() => openCategoryInMenu('all')}
         />
         <MissionSection />
         <SpaceCollageSection />
-        <CategoryShowcaseStrip onSelectCategory={setActiveCategoryId} />
+        <GrowBusinessBanner onOpenFranchise={() => setIsFranchiseOpen(true)} />
+        <CategoryShowcaseStrip
+          onOpenCategoryInMenu={openCategoryInMenu}
+          onOpenFranchise={() => setIsFranchiseOpen(true)}
+        />
         <DailyChaiCounter
           dailyCups={dailyCups}
           isPopupOpen={isCounterPopupOpen}
           onClosePopup={() => setIsCounterPopupOpen(false)}
           onOpenPopup={() => setIsCounterPopupOpen(true)}
-        />
-        <MenuSection
-          menu={menu}
-          activeCategoryId={activeCategoryId}
-          onSelectCategory={setActiveCategoryId}
         />
         <GallerySection />
         <ContactSection />
@@ -144,9 +158,21 @@ export function App() {
       </main>
       <Footer
         onOpenAdmin={() => setIsAdminOpen(true)}
-        onSelectCategory={setActiveCategoryId}
+        onOpenCategoryInMenu={openCategoryInMenu}
+        onOpenFranchise={() => setIsFranchiseOpen(true)}
       />
       <FloatingConversionBar />
+      <FranchiseEnquiryModal
+        isOpen={isFranchiseOpen}
+        onClose={() => setIsFranchiseOpen(false)}
+      />
+      <MenuModal
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        menu={menu}
+        activeCategoryId={activeCategoryId}
+        onSelectCategory={setActiveCategoryId}
+      />
       <AdminModal
         isOpen={isAdminOpen}
         onClose={() => setIsAdminOpen(false)}
