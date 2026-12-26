@@ -1,33 +1,37 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { MessageCircle, Star, Leaf, Coffee } from 'lucide-react';
 import { MenuCategory, getWhatsAppUrl } from '../data/cafeData';
 
 interface MenuSectionProps {
   menu: MenuCategory[];
+  activeCategoryId: string;
+  onSelectCategory: (categoryId: string) => void;
 }
 
-export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
-  const [activeCategoryId, setActiveCategoryId] = useState<string>('all');
-
+export const MenuSection: React.FC<MenuSectionProps> = ({
+  menu,
+  activeCategoryId,
+  onSelectCategory,
+}) => {
   const visibleCategories =
     activeCategoryId === 'all'
       ? menu
       : menu.filter((cat) => cat.id === activeCategoryId);
 
   return (
-    <section id="menu" className="py-20 sm:py-28 bg-[#F3EBD8] text-[#3B2314]">
+    <section id="menu" className="py-16 sm:py-24 bg-[#FAF6EE] text-[#2C1810]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F2E1E] text-[#DFB963] text-xs font-semibold uppercase tracking-widest">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F3D2E] text-[#F5C542] text-xs font-semibold uppercase tracking-widest">
             <Coffee className="w-3.5 h-3.5" />
             100% Pure Vegetarian Menu
           </span>
-          <h2 className="font-serif-display text-3xl sm:text-5xl font-bold text-[#0F2E1E]">
+          <h2 className="font-serif-display text-3xl sm:text-5xl font-bold text-[#0F3D2E]">
             Crafted for Every Chai &amp; Kaapi Lover
           </h2>
           <p className="text-sm sm:text-base text-[#5C3A21]">
             From ₹12 Malgudi Tea and traditional Karnataka Filter Coffee to flavour-infused brews, grilled paneer sandwiches, burgers &amp; crispy snacks.{' '}
-            <span className="font-medium text-[#3B2314]">
+            <span className="font-medium text-[#2C1810]">
               Indicative prices, subject to confirmation at the café.
             </span>
           </p>
@@ -36,11 +40,11 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
         <div className="mt-8 flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setActiveCategoryId('all')}
+            onClick={() => onSelectCategory('all')}
             className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeCategoryId === 'all'
-                ? 'bg-[#0F2E1E] text-[#FBF7EE] shadow-md'
-                : 'bg-white/80 text-[#3B2314] hover:bg-white border border-[#E2D5BC]'
+                ? 'bg-[#0F3D2E] text-white shadow-md'
+                : 'bg-white text-[#2C1810] hover:bg-[#EFE8D8] border border-[#E2D5BC]'
             }`}
           >
             All Categories
@@ -49,11 +53,11 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
             <button
               key={cat.id}
               type="button"
-              onClick={() => setActiveCategoryId(cat.id)}
+              onClick={() => onSelectCategory(cat.id)}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 activeCategoryId === cat.id
-                  ? 'bg-[#0F2E1E] text-[#FBF7EE] shadow-md'
-                  : 'bg-white/80 text-[#3B2314] hover:bg-white border border-[#E2D5BC]'
+                  ? 'bg-[#0F3D2E] text-white shadow-md'
+                  : 'bg-white text-[#2C1810] hover:bg-[#EFE8D8] border border-[#E2D5BC]'
               }`}
             >
               {cat.title}
@@ -65,16 +69,16 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
           {visibleCategories.map((category) => (
             <div
               key={category.id}
-              className="rounded-3xl bg-[#FBF7EE] border border-[#E2D5BC] p-6 sm:p-8 shadow-sm"
+              className="rounded-3xl bg-white border border-[#E6DEC8] p-6 sm:p-8 shadow-sm"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#E6DAC2]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#EFE8D8]">
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#0F2E1E]">
+                    <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#0F3D2E]">
                       {category.title}
                     </h3>
                     {category.kannadaTitle && (
-                      <span className="font-kannada text-xs sm:text-sm font-medium px-2.5 py-0.5 rounded-full bg-[#0F2E1E]/8 text-[#0F2E1E]">
+                      <span className="font-kannada text-xs sm:text-sm font-medium px-2.5 py-0.5 rounded-full bg-[#D8EAE0] text-[#0F3D2E]">
                         {category.kannadaTitle}
                       </span>
                     )}
@@ -84,8 +88,8 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
                   </p>
                 </div>
 
-                <span className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C89B3C]/18 text-[#6E4912] text-xs font-semibold">
-                  <Leaf className="w-3.5 h-3.5 text-[#163F29]" />
+                <span className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3DFD7] text-[#C2593F] text-xs font-semibold">
+                  <Leaf className="w-3.5 h-3.5 text-[#0F3D2E]" />
                   {category.badge}
                 </span>
               </div>
@@ -96,12 +100,12 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
                     key={item.id}
                     className={`group rounded-2xl overflow-hidden border transition-all flex flex-col justify-between ${
                       item.popular
-                        ? 'bg-white border-[#C89B3C]/70 shadow-sm'
-                        : 'bg-white/85 border-[#E8DEC8] hover:border-[#C89B3C]/60'
+                        ? 'bg-[#FAF6EE] border-[#C2593F]/55 shadow-sm'
+                        : 'bg-[#FAF6EE]/60 border-[#E8DEC8] hover:border-[#0F3D2E]/40'
                     }`}
                   >
                     <div>
-                      <div className="relative aspect-[16/10] overflow-hidden bg-[#E8DEC8]">
+                      <div className="relative aspect-[16/10] overflow-hidden bg-[#EFE8D8]">
                         <img
                           src={item.image}
                           alt={`${item.name} served at Malenadu Malgudi Cafe`}
@@ -109,8 +113,8 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         {item.tag && (
-                          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0F2E1E]/90 text-[#DFB963] text-[10px] font-semibold border border-[#C89B3C]/40">
-                            <Star className="w-3 h-3 fill-[#C89B3C] text-[#C89B3C]" />
+                          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0F3D2E]/90 text-[#F5C542] text-[10px] font-semibold border border-[#C89B3C]/40">
+                            <Star className="w-3 h-3 fill-[#F5C542] text-[#F5C542]" />
                             {item.tag}
                           </span>
                         )}
@@ -119,7 +123,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
                       <div className="p-4 sm:p-5">
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <h4 className="font-semibold text-base text-[#0F2E1E] leading-snug">
+                            <h4 className="font-semibold text-base text-[#0F3D2E] leading-snug">
                               {item.name}
                             </h4>
                             {item.kannadaName && (
@@ -129,7 +133,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
                             )}
                           </div>
 
-                          <span className="shrink-0 font-serif-display text-2xl font-bold text-[#0F2E1E]">
+                          <span className="shrink-0 font-serif-display text-2xl font-bold text-[#C2593F]">
                             ₹{item.price}
                           </span>
                         </div>
@@ -140,7 +144,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
                       </div>
                     </div>
 
-                    <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-[#F1E8D5] flex items-center justify-between">
+                    <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-[#EAE2D0] flex items-center justify-between">
                       <span className="text-[11px] text-[#7A5C43] font-medium">100% Vegetarian</span>
                       <a
                         href={getWhatsAppUrl(
@@ -148,7 +152,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F2E1E] hover:text-[#25D366] underline underline-offset-2"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F3D2E] hover:text-[#25D366] underline underline-offset-2"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                         Order on WhatsApp
@@ -158,7 +162,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ menu }) => {
                 ))}
               </div>
 
-              <div className="mt-6 pt-5 border-t border-[#E6DAC2] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="mt-6 pt-5 border-t border-[#EFE8D8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs text-[#7A5C43]">
                   Want to pre-order {category.title.toLowerCase()} or check today&apos;s availability?
                 </p>

@@ -2,17 +2,21 @@ import { useEffect, useState } from 'react';
 import { CAFE_INFO, INITIAL_MENU, MenuCategory } from './data/cafeData';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { MissionSection } from './components/MissionSection';
+import { SpaceCollageSection } from './components/SpaceCollageSection';
+import { CategoryShowcaseStrip } from './components/CategoryShowcaseStrip';
 import { DailyChaiCounter } from './components/DailyChaiCounter';
 import { MenuSection } from './components/MenuSection';
 import { GallerySection } from './components/GallerySection';
 import { ContactSection } from './components/ContactSection';
+import { MetricsWaveBand } from './components/MetricsWaveBand';
 import { Footer } from './components/Footer';
 import { FloatingConversionBar } from './components/FloatingConversionBar';
 import { AdminModal } from './components/AdminModal';
 
 const DAILY_CUPS_STORAGE_KEY = 'malenadu_daily_cups_v3';
 const MENU_STORAGE_KEY = 'malenadu_menu_v3';
-const POPUP_SESSION_KEY = 'malenadu_counter_popup_seen_v2';
+const POPUP_SESSION_KEY = 'malenadu_counter_popup_seen_v3';
 
 export function App() {
   const [dailyCups, setDailyCups] = useState<number>(() => {
@@ -41,6 +45,7 @@ export function App() {
     return INITIAL_MENU;
   });
 
+  const [activeCategoryId, setActiveCategoryId] = useState<string>('all');
   const [isCounterPopupOpen, setIsCounterPopupOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
 
@@ -112,24 +117,35 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#FAF6EE]">
       <Navbar onOpenAdmin={() => setIsAdminOpen(true)} />
       <main className="flex-1">
         <HeroSection
           dailyCups={dailyCups}
           onOpenCounterPopup={() => setIsCounterPopupOpen(true)}
         />
+        <MissionSection />
+        <SpaceCollageSection />
+        <CategoryShowcaseStrip onSelectCategory={setActiveCategoryId} />
         <DailyChaiCounter
           dailyCups={dailyCups}
           isPopupOpen={isCounterPopupOpen}
           onClosePopup={() => setIsCounterPopupOpen(false)}
           onOpenPopup={() => setIsCounterPopupOpen(true)}
         />
-        <MenuSection menu={menu} />
+        <MenuSection
+          menu={menu}
+          activeCategoryId={activeCategoryId}
+          onSelectCategory={setActiveCategoryId}
+        />
         <GallerySection />
         <ContactSection />
+        <MetricsWaveBand dailyCups={dailyCups} />
       </main>
-      <Footer onOpenAdmin={() => setIsAdminOpen(true)} />
+      <Footer
+        onOpenAdmin={() => setIsAdminOpen(true)}
+        onSelectCategory={setActiveCategoryId}
+      />
       <FloatingConversionBar />
       <AdminModal
         isOpen={isAdminOpen}

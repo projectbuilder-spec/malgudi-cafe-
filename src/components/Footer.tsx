@@ -1,89 +1,142 @@
 import React from 'react';
-import { MessageCircle, MapPin, Phone, Lock } from 'lucide-react';
+import { MessageCircle, Lock, ArrowRight, Leaf, Coffee, Clock } from 'lucide-react';
 import { CAFE_INFO, getWhatsAppUrl } from '../data/cafeData';
 
 interface FooterProps {
   onOpenAdmin: () => void;
+  onSelectCategory: (categoryId: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onSelectCategory }) => {
+  const jumpToMenu = (categoryId: string) => {
+    onSelectCategory(categoryId);
+    const el = document.getElementById('menu');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <footer className="bg-[#0A1F14] text-[#FBF7EE] pt-14 pb-24 sm:pb-12 border-t border-[#C89B3C]/25">
+    <footer className="bg-white text-[#2C1810] pt-8 pb-28 sm:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <img
-                src="/images/logo.jpg"
-                alt="Malenadu Malgudi Cafe Logo"
-                className="w-12 h-12 rounded-full border border-[#C89B3C] object-cover bg-[#FBF7EE]"
-              />
-              <div>
-                <h3 className="font-serif-display text-2xl font-bold text-[#FBF7EE]">
-                  {CAFE_INFO.name}
-                </h3>
-                <p className="text-xs text-[#DFB963]">{CAFE_INFO.alternateName}</p>
-              </div>
-            </div>
-            <p className="text-sm text-[#FBF7EE]/75 leading-relaxed max-w-md">
-              Serving authentic Malnad chai, traditional Karnataka filter coffee, and 100% vegetarian snacks in Durgigudi, Shivamogga since 2021.
-            </p>
-          </div>
-
-          <div className="md:col-span-3 space-y-2.5 text-sm">
-            <h4 className="font-semibold text-[#DFB963] uppercase tracking-wider text-xs">
-              Quick Links
-            </h4>
-            <ul className="space-y-2 text-[#FBF7EE]/80">
-              <li><a href="#daily-counter" className="hover:text-[#DFB963]">Live Chai Counter</a></li>
-              <li><a href="#menu" className="hover:text-[#DFB963]">Full Veg Menu</a></li>
-              <li><a href="#gallery" className="hover:text-[#DFB963]">Our Space &amp; Gallery</a></li>
-              <li><a href="#contact" className="hover:text-[#DFB963]">Location &amp; Hours</a></li>
+        <div className="grid md:grid-cols-3 gap-10 pb-10 border-b border-[#ECE5D8]">
+          {/* Column 1: Menu Categories */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-medium text-[#4A5A52] pb-2 border-b border-[#ECE5D8]">
+              Menu
+            </h3>
+            <ul className="space-y-2 text-sm text-[#2C1810]">
+              {[
+                { label: 'Specialty Tea', id: 'specialty-tea' },
+                { label: 'Traditional Coffee', id: 'traditional-coffee' },
+                { label: 'Flavoured & Herbal Tea', id: 'flavoured-tea' },
+                { label: 'Sandwiches', id: 'sandwiches' },
+                { label: 'Burgers & Fries', id: 'burgers' },
+                { label: 'Vegetarian Snacks', id: 'vegetarian-snacks' },
+              ].map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => jumpToMenu(item.id)}
+                    className="hover:text-[#C2593F] transition-colors cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
             </ul>
+            <div className="pt-2 border-t border-[#ECE5D8]">
+              <button
+                type="button"
+                onClick={() => jumpToMenu('all')}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C2593F] hover:text-[#0F3D2E] cursor-pointer"
+              >
+                <ArrowRight className="w-4 h-4" />
+                <span>All Menu Items</span>
+              </button>
+            </div>
           </div>
 
-          <div className="md:col-span-4 space-y-3 text-sm">
-            <h4 className="font-semibold text-[#DFB963] uppercase tracking-wider text-xs">
-              Contact &amp; Hours
-            </h4>
-            <p className="flex items-start gap-2 text-[#FBF7EE]/80">
-              <MapPin className="w-4 h-4 text-[#DFB963] shrink-0 mt-0.5" />
-              <span>{CAFE_INFO.address}</span>
-            </p>
-            <p className="flex items-center gap-2 text-[#FBF7EE]/80">
-              <Phone className="w-4 h-4 text-[#DFB963] shrink-0" />
-              <a href={CAFE_INFO.phoneHref} className="hover:text-[#DFB963]">
-                {CAFE_INFO.phoneDisplay}
-              </a>
-            </p>
-            <p className="text-xs text-[#FBF7EE]/70">
+          {/* Column 2: Visit & Customer Care */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-medium text-[#4A5A52] pb-2 border-b border-[#ECE5D8]">
+              Visit &amp; Hours
+            </h3>
+            <ul className="space-y-2 text-sm text-[#C2593F]">
+              <li>
+                <a href="#space-collage" className="hover:underline">
+                  Our Café Space
+                </a>
+              </li>
+              <li>
+                <a href="#gallery" className="hover:underline">
+                  Photo Gallery
+                </a>
+              </li>
+              <li>
+                <a href={CAFE_INFO.mapsQueryUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                  Get Directions (Durgigudi)
+                </a>
+              </li>
+              <li>
+                <a href={CAFE_INFO.phoneHref} className="hover:underline">
+                  Call {CAFE_INFO.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="hover:underline">
+                  Contact us
+                </a>
+              </li>
+            </ul>
+            <p className="text-xs text-[#6B5444] pt-2">
               {CAFE_INFO.hours.weekdays} • {CAFE_INFO.hours.sunday}
             </p>
-            <a
-              href={getWhatsAppUrl('Hi Malenadu Malgudi Cafe!')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-[#072112] font-bold text-xs"
-            >
-              <MessageCircle className="w-3.5 h-3.5 fill-current" />
-              Chat on WhatsApp
-            </a>
+          </div>
+
+          {/* Column 3: Café Promises & Quick Connect */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-medium text-[#4A5A52] pb-2 border-b border-[#ECE5D8]">
+              Our Promise &amp; Connect
+            </h3>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#C2593F]/60 text-[#C2593F] text-xs font-semibold">
+                <Leaf className="w-3.5 h-3.5" />
+                100% Pure Veg
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#0F3D2E]/50 text-[#0F3D2E] text-xs font-semibold">
+                <Coffee className="w-3.5 h-3.5" />
+                Brewed Fresh
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#C2593F]/60 text-[#C2593F] text-xs font-semibold">
+                <Clock className="w-3.5 h-3.5" />
+                6:30 AM – 9 PM
+              </span>
+            </div>
+
+            <div className="pt-2">
+              <a
+                href={getWhatsAppUrl('Namaskara Malenadu Malgudi Cafe!')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EC45D] text-[#072112] font-bold text-xs shadow-sm"
+              >
+                <MessageCircle className="w-4 h-4 fill-current" />
+                CHAT / ORDER ON WHATSAPP
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#FBF7EE]/55">
-          <p>© {new Date().getFullYear()} {CAFE_INFO.name}. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <span>Durgigudi, Shivamogga, Karnataka • 100% Vegetarian Café</span>
-            <button
-              type="button"
-              onClick={onOpenAdmin}
-              className="inline-flex items-center gap-1 text-[#DFB963]/80 hover:text-[#DFB963] font-medium cursor-pointer"
-            >
-              <Lock className="w-3 h-3" />
-              Admin Login
-            </button>
-          </div>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6B5444]">
+          <p>© {new Date().getFullYear()} {CAFE_INFO.name} ({CAFE_INFO.alternateName}). All rights reserved.</p>
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            className="inline-flex items-center gap-1 text-[#0F3D2E] hover:text-[#C2593F] font-semibold cursor-pointer"
+          >
+            <Lock className="w-3 h-3" />
+            Admin Login
+          </button>
         </div>
       </div>
     </footer>
