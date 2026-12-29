@@ -51,6 +51,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             Our Space
           </a>
           <a
+            href="#events"
+            className="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#C2593F] hover:bg-[#EFE8D8] transition-colors"
+          >
+            Events
+          </a>
+          <a
             href="#contact"
             className="px-3.5 py-2 rounded-lg text-sm font-medium text-[#2C1810]/80 hover:text-[#0F3D2E] hover:bg-[#EFE8D8] transition-colors"
           >
@@ -157,6 +163,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#2C1810] hover:bg-[#EFE8D8]"
             >
               Our Space
+            </a>
+            <a
+              href="#events"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 rounded-lg text-sm font-semibold text-[#C2593F] hover:bg-[#EFE8D8]"
+            >
+              Kichchu 2027 Event
             </a>
             <a
               href="#contact"

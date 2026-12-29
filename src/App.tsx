@@ -15,6 +15,7 @@ import { FloatingConversionBar } from './components/FloatingConversionBar';
 import { AdminModal } from './components/AdminModal';
 import { FranchiseEnquiryModal } from './components/FranchiseEnquiryModal';
 import { MenuModal } from './components/MenuModal';
+import { EventSection } from './components/EventSection';
 
 const DAILY_CUPS_STORAGE_KEY = 'malenadu_daily_cups_v3';
 const MENU_STORAGE_KEY = 'malenadu_menu_v3';
@@ -152,6 +153,7 @@ export function App() {
           onClosePopup={() => setIsCounterPopupOpen(false)}
           onOpenPopup={() => setIsCounterPopupOpen(true)}
         />
+        <EventSection />
         <GallerySection />
         <ContactSection />
         <MetricsWaveBand dailyCups={dailyCups} />
